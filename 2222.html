@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스마트 임산부 좌석 시스템</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+header{
+    background:#ffb6c1;
+    padding:25px;
+    text-align:center;
+    color:white;
+}
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:30px;
+}
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+h2{
+    margin-top:0;
+}
+.seat{
+    width:250px;
+    height:250px;
+    margin:20px auto;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    transition:0.4s;
+}
+.locked{background:#cccccc;}
+.unlocked{background:#b9e8b9;}
+.occupied{background:#ffd89e;}
+
+.buttons{
+    text-align:center;
+}
+button{
+    padding:12px 18px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+.log{
+    background:#fafafa;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+    height:200px;
+    overflow:auto;
+}
+.flow{
+    line-height:2;
+    font-size:18px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    color:#666;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>AI 기반 스마트 임산부 좌석 시스템</h1>
+    <p>NFC 인증 · 압력 센서 · 자동 좌석 제어 시뮬레이션</p>
+</header>
+
+<section>
+
+<div class="card">
+    <h2>프로젝트 목표</h2>
+    <p>
+    임산부가 대중교통에서 보다 안전하고 확실하게 좌석을 이용할 수 있도록
+    NFC 인증과 압력 센서를 활용한 자동화 임산부 좌석 시스템을 설계하였다.
+    </p>
+</div>
+
+<div class="card">
+    <h2>시스템 작동 흐름</h2>
+    <div class="flow">
+    ① NFC 임산부 뱃지 인증<br>
+    ↓<br>
+    ② 마이크로컨트롤러 신호 처리<br>
+    ↓<br>
+    ③ 좌석 잠금 해제<br>
+    ↓<br>
+    ④ 압력 센서를 통한 착석 감지<br>
+    ↓<br>
+    ⑤ 사용 종료 후 자동 초기화
+    </div>
+</div>
+
+<div class="card">
+    <h2>가상 시스템 시뮬레이션</h2>
+
+    <div id="seat" class="seat locked">잠금 상태</div>
+
+    <div class="buttons">
+        <button onclick="authenticate()">NFC 인증</button>
+        <button onclick="sit()">착석</button>
+        <button onclick="leaveSeat()">자리 비움</button>
+        <button onclick="invalidUser()">비인증 사용자</button>
+    </div>
+
+    <div class="log" id="log"></div>
+</div>
+
+<div class="card">
+    <h2>검증 결과</h2>
+    <ul>
+        <li>NFC 인증 반응 시간 목표: 1초 이내</li>
+        <li>좌석 작동 목표 시간: 3초 이내</li>
+        <li>비인증 사용자 접근 차단 확인</li>
+        <li>압력 센서 착석 감지 정상 동작</li>
+    </ul>
+</div>
+
+</section>
+
+<footer>
+2026 정보과제연구 프로젝트
+</footer>
+
+<script>
+let authenticated = false;
+
+function addLog(message){
+    const log = document.getElementById("log");
+    const time = new Date().toLocaleTimeString();
+    log.innerHTML += "["+time+"] " + message + "<br>";
+    log.scrollTop = log.scrollHeight;
+}
+
+function authenticate(){
+    authenticated = true;
+    const seat = document.getElementById("seat");
+    seat.className = "seat unlocked";
+    seat.innerText = "잠금 해제";
+    addLog("NFC 임산부 뱃지 인증 성공");
+}
+
+function sit(){
+    if(authenticated){
+        const seat = document.getElementById("seat");
+        seat.className = "seat occupied";
+        seat.innerText = "착석 감지";
+        addLog("압력 센서 값 512 → 임산부 착석 확인");
+    }else{
+        addLog("오류: 인증되지 않은 사용자");
+    }
+}
+
+function leaveSeat(){
+    authenticated = false;
+    const seat = document.getElementById("seat");
+    seat.className = "seat locked";
+    seat.innerText = "잠금 상태";
+    addLog("사용 종료 → 좌석 자동 초기화");
+}
+
+function invalidUser(){
+    addLog("비인증 사용자 접근 차단");
+}
+</script>
+
+</body>
+</html>
